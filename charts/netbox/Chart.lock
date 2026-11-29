@@ -4,9 +4,9 @@ dependencies:
   version: 2.41.0
 - name: postgresql
   repository: oci://registry-1.docker.io/bitnamicharts
-  version: 18.12.28
+  version: 18.12.29
 - name: valkey
   repository: oci://registry-1.docker.io/bitnamicharts
   version: 6.3.19
-digest: sha256:be6cc5ebbabf5a1a3894f53dc31ba8f849d6402b0e6c6bce0f9bb5805016f0e2
-generated: "2026-11-26T09:35:59.240585305Z"
+digest: sha256:7f34137a0cc46a71430130e160f587d6703bc361a2ba9e6e37e81de2ceb30147
+generated: "2026-11-29T17:57:02.15717059Z"

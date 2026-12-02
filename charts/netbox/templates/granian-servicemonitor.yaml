@@ -1,4 +1,4 @@
-{{- if and .Values.metrics.granian.enabled .Values.metrics.granian.serviceMonitor.enabled }}
+{{- if and .Values.metrics.enabled .Values.metrics.granian.enabled .Values.metrics.granian.serviceMonitor.enabled }}
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:

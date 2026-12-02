@@ -1020,13 +1020,13 @@ httpRoute:
 ## Prometheus Exporter / Metrics
 ##
 metrics:
-  ## @param Enable Granian metrics.
+  ## @param metrics.granian.enabled Enable Granian metrics (also requires `metrics.enabled` to be `true`)
   granian:
     enabled: true
     ## Prometheus Operator ServiceMonitor configuration
     ##
     serviceMonitor:
-      ## @param metrics.serviceMonitor.enabled if `true`, creates a Prometheus Operator ServiceMonitor (also requires `metrics.enabled` to be `true`)
+      ## @param metrics.granian.serviceMonitor.enabled if `true`, creates a Prometheus Operator ServiceMonitor for Granian metrics (also requires `metrics.enabled` to be `true`)
       ##
       enabled: false
       ## @param metrics.serviceMonitor.honorLabels honorLabels chooses the metric's labels on collisions with target labels

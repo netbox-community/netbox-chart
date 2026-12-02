@@ -122,7 +122,7 @@ spec:
         - name: http
           containerPort: 8080
           protocol: TCP
-        {{- if .Values.metrics.granian.serviceMonitor.enabled}}
+        {{- if and .Values.metrics.enabled .Values.metrics.granian.enabled }}
         - name: granian-metrics
           containerPort: 9090
           protocol: TCP

@@ -15,6 +15,13 @@ Return the proper image name (for the init container image)
 {{- end -}}
 
 {{/*
+Return the proper image name (for the test container image)
+*/}}
+{{- define "netbox.test.image" -}}
+{{- include "common.images.image" (dict "imageRoot" .Values.test.image "global" .Values.global) -}}
+{{- end -}}
+
+{{/*
 Create the name of the service account to use
 */}}
 {{- define "netbox.serviceAccountName" -}}

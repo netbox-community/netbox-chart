@@ -10,9 +10,10 @@ metadata:
     {{- include "common.tplvalues.render" ( dict "value" .Values.commonAnnotations "context" $ ) | nindent 4 }}
     {{- end }}
 spec:
+  {{- include "common.images.renderPullSecrets" (dict "images" (list .Values.test.image) "context" $) | nindent 2 }}
   containers:
   - name: wget
-    image: "{{ .Values.test.image.repository }}:{{ .Values.test.image.tag }}"
+    image: {{ include "netbox.test.image" . | quote }}
     imagePullPolicy: {{ .Values.test.image.pullPolicy }}
     command: ['wget']
     args: ['{{ include "common.names.fullname" . }}:{{ .Values.service.port }}']

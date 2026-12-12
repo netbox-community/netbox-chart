@@ -7,6 +7,6 @@ dependencies:
   version: 18.12.34
 - name: valkey
   repository: oci://registry-1.docker.io/bitnamicharts
-  version: 6.3.21
-digest: sha256:69a164c4482de1c53dbe2289bd777426d4e42dce6ce5a2639a6c0704b1a9bfe5
-generated: "2026-12-12T10:34:45.877367813Z"
+  version: 7.0.2
+digest: sha256:ad438ff22077e1b7ab7f0ba6af30a165aaf7e2451f3e4e7728d385ba0b89e15c
+generated: "2026-12-12T12:45:49.682446445Z"

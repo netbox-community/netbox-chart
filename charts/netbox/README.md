@@ -45,13 +45,13 @@ The following table lists the configurable parameters for this chart and their d
 | `global.storageClass`                           | Netbox and subchart default StorageClass for Persistent Volume(s)   | `""`                                         |
 | `replicaCount`                                  | The desired number of NetBox pods                                   | `1`                                          |
 | `image.registry`                                | NetBox container image registry                                     | `ghcr.io`                                    |
-| `image.repository`                              | NetBox container image repository                                   | `netboxcommunity/netbox`                     |
+| `image.repository`                              | NetBox container image repository                                   | `netbox-community/netbox`                    |
 | `image.tag`                                     | NetBox container image tag                                          | `""`                                         |
 | `image.pullPolicy`                              | NetBox container image pull policy                                  | `IfNotPresent`                               |
 | `superuser.name`                                | Initial super-user account to create                                | `admin`                                      |
 | `superuser.email`                               | Email address for the initial super-user account                    | `admin@example.com`                          |
-| `superuser.password`                            | Password for the initial super-user account                         | `admin`                                      |
-| `superuser.apiToken`                            | API token created for the initial super-user account                | `0123456789abcdef0123456789abcdef01234567`   |
+| `superuser.password`                            | Password for the initial super-user account                         | `""` (randomly generated)                    |
+| `superuser.apiToken`                            | API token created for the initial super-user account                | `""` (randomly generated)                    |
 | `superuser.existingSecret`                      | Use an existing Kubernetes `Secret` for secret values               | `""`                                         |
 | `allowedHosts`                                  | List of valid FQDNs for this NetBox instance                        | `["*"]`                                      |
 | `admins`                                        | List of admins to email about critical errors                       | `[]`                                         |
@@ -89,7 +89,7 @@ The following table lists the configurable parameters for this chart and their d
 | `fieldChoices`                                  | Configure custom choices for certain built-in fields                | `{}`                                         |
 | `fileUploadMaxMemorySize`                       | The maximum amount (in bytes) of uploaded data that will be held in memory before being written to the filesystem  | `2621440` |
 | `graphQlEnabled`                                | Enable the GraphQL API                                              | `true`                                       |
-| `httpProxies`                                   | HTTP proxies NetBox should use when sending outbound HTTP requests  | `null`                                       |
+| `httpProxies`                                   | HTTP proxies NetBox should use when sending outbound HTTP requests  | `{}`                                         |
 | `internalIPs`                                   | IP addresses recognized as internal to the system                   | `['127.0.0.1', '::1']`                       |
 | `jobRetention`                                  | The number of days to retain job results (scripts and reports)      | `90`                                         |
 | `logging`                                       | Custom Django logging configuration                                 | `{}`                                         |
@@ -141,10 +141,11 @@ The following table lists the configurable parameters for this chart and their d
 | `remoteAuth.ldap.groupSearchClass`              | [django-auth-ldap](https://django-auth-ldap.readthedocs.io) for group search | `group`                             |
 | `remoteAuth.ldap.groupSearchFilter`             | LDAP filter used for group search; when empty, a filter is derived from `groupSearchClass` | `""`                  |
 | `remoteAuth.ldap.groupType`                     | see [AUTH_LDAP_GROUP_TYPE](https://django-auth-ldap.readthedocs.io/en/latest/reference.html#auth-ldap-group-type) | `GroupOfNamesType` |
-| `remoteAuth.ldap.requireGroupDn`                | DN of a group that is required for login                            | `null`                                       |
+| `remoteAuth.ldap.requireGroupDn`                | DN of a group that is required for login                            | `[]`                                         |
 | `remoteAuth.ldap.findGroupPerms`                | see [AUTH_LDAP_FIND_GROUP_PERMS](https://django-auth-ldap.readthedocs.io/en/latest/reference.html#auth-ldap-find-group-perms) | true |
-| `remoteAuth.ldap.mirrorGroups`                  | see [AUTH_LDAP_MIRROR_GROUPS](https://django-auth-ldap.readthedocs.io/en/latest/reference.html#auth-ldap-mirror-groups) | `null` |
-| `remoteAuth.ldap.cacheTimeout`                  | see [AUTH_LDAP_MIRROR_GROUPS_EXCEPT](https://django-auth-ldap.readthedocs.io/en/latest/reference.html#auth-ldap-mirror-groups-except) | `null` |
+| `remoteAuth.ldap.mirrorGroups`                  | see [AUTH_LDAP_MIRROR_GROUPS](https://django-auth-ldap.readthedocs.io/en/latest/reference.html#auth-ldap-mirror-groups) | `true` |
+| `remoteAuth.ldap.mirrorGroupsExcept`            | see [AUTH_LDAP_MIRROR_GROUPS_EXCEPT](https://django-auth-ldap.readthedocs.io/en/latest/reference.html#auth-ldap-mirror-groups-except) | `[]` |
+| `remoteAuth.ldap.cacheTimeout`                  | see [AUTH_LDAP_CACHE_TIMEOUT](https://django-auth-ldap.readthedocs.io/en/latest/reference.html#auth-ldap-cache-timeout)               | `3600` |
 | `remoteAuth.ldap.isAdminDn`                     | required DN to be able to login in Admin-Backend, "is_staff"-Attribute of [AUTH_LDAP_USER_FLAGS_BY_GROUP](https://django-auth-ldap.readthedocs.io/en/latest/reference.html#auth-ldap-user-flags-by-group) | *see values.yaml* |
 | `remoteAuth.ldap.isSuperUserDn`                 | required DN to receive SuperUser privileges, "is_superuser"-Attribute of [AUTH_LDAP_USER_FLAGS_BY_GROUP](https://django-auth-ldap.readthedocs.io/en/latest/reference.html#auth-ldap-user-flags-by-group) | *see values.yaml* |
 | `remoteAuth.ldap.attrFirstName`                 | first name attribute of users, "first_name"-Attribute of [AUTH_LDAP_USER_ATTR_MAP](https://django-auth-ldap.readthedocs.io/en/latest/reference.html#auth-ldap-user-attr-map) | `givenName` |
@@ -195,7 +196,7 @@ The following table lists the configurable parameters for this chart and their d
 | `externalDatabase.existingSecretKey`            | Key to fetch the password in the above `Secret`                     | `postgresql-password`                        |
 | `externalDatabase.connMaxAge`                   | The lifetime of a database connection, as an integer of seconds     | `300`                                        |
 | `externalDatabase.disableServerSideCursors`     | Disable the use of server-side cursors transaction pooling          | `false`                                      |
-| `externalDatabase.options`                      | Additional PostgreSQL client parameters                             | `{}`                                            |
+| `externalDatabase.options`                      | Additional PostgreSQL client parameters                             | `{sslmode: prefer, target_session_attrs: read-write}` |
 | `valkey.enabled`                                | Deploy Valkey using bundled Bitnami Valkey chart                    | `true`                                       |
 | `valkey.*`                                      | Values under this key are passed to the bundled Valkey chart        | n/a                                          |
 | `tasksDatabase.database`                           | KV database number used for NetBox task queue                       | `0`                                          |
@@ -224,13 +225,12 @@ The following table lists the configurable parameters for this chart and their d
 | `cachingDatabase.password`                         | Password for external KV (see also `existingSecret`)                | `""`                                         |
 | `cachingDatabase.existingSecretName`               | Fetch password for external KV from a different `Secret`            | `""`                                         |
 | `cachingDatabase.existingSecretKey`                | Key to fetch the password in the above `Secret`                     | `cache-password`                             |
-| `imagePullSecrets`                              | List of `Secret` names containing private registry credentials      | `[]`                                         |
+| `image.pullSecrets`                             | List of `Secret` names containing private registry credentials      | `[]`                                         |
 | `nameOverride`                                  | Override the application name (`netbox`) used throughout the chart  | `""`                                         |
 | `fullnameOverride`                              | Override the full name of resources created as part of the release  | `""`                                         |
 | `serviceAccount.create`                         | Create a ServiceAccount for NetBox                                  | `true`                                       |
 | `serviceAccount.annotations`                    | Annotations to add to the service account                           | `{}`                                         |
 | `serviceAccount.name`                           | The name of the service account to use                              | `""` (use the fullname)                      |
-| `serviceAccount.imagePullSecrets`               | Add an imagePullSecrets attribute to the serviceAccount             | `""`                                         |
 | `serviceAccount.automountServiceAccountToken`   | Whether to automatically mount the token in the containers using this serviceAccount or not | `false`              |
 | `persistence.enabled`                           | Enable storage persistence for uploaded media (images)              | `true`                                       |
 | `persistence.existingClaim`                     | Use an existing `PersistentVolumeClaim` instead of creating one     | `""`                                         |
@@ -303,16 +303,16 @@ The following table lists the configurable parameters for this chart and their d
 | `startupProbe.timeoutSeconds`                   | Number of seconds                                                   |  *see `values.yaml`*                         |
 | `startupProbe.periodSeconds`                    | Number of seconds                                                   |  *see `values.yaml`*                         |
 | `startupProbe.successThreshold`                 | Number of seconds                                                   |  *see `values.yaml`*                         |
-| `init.image.registry`                           | Init container image registry                                       | `ghcr.io`                                    |
+| `init.image.registry`                           | Init container image registry                                       | `docker.io`                                  |
 | `init.image.repository`                         | Init container image repository                                     | `busybox`                                    |
-| `init.image.tag`                                | Init container image tag                                            | `1.37.0`                                     |
+| `init.image.tag`                                | Init container image tag                                            | `1.38.0`                                     |
 | `init.image.pullPolicy`                         | Init container image pull policy                                    | `IfNotPresent`                               |
 | `init.resourcesPreset`                          | Configure a preset for requests or limits for init container        | `nano`                                       |
 | `init.resources`                                | Configure resource requests or limits for init container            | `{}`                                         |
 | `init.securityContext`                          | Security context for init container                                 | *see `values.yaml`*                          |
-| `test.image.registry`                           | Test container image registry                                       | `ghcr.io`                                    |
+| `test.image.registry`                           | Test container image registry                                       | `docker.io`                                  |
 | `test.image.repository`                         | Test container image repository                                     | `busybox`                                    |
-| `test.image.tag`                                | Test container image tag                                            | `1.37.0`                                     |
+| `test.image.tag`                                | Test container image tag                                            | `1.38.0`                                     |
 | `test.image.pullPolicy`                         | Test container image pull policy                                    | `IfNotPresent`                               |
 | `test.resourcesPreset`                          | Configure a preset for requests or limits for test container        | `nano`                                       |
 | `test.resources`                                | Configure resource requests or limits for test container            | `{}`                                         |
@@ -325,7 +325,7 @@ The following table lists the configurable parameters for this chart and their d
 | `autoscaling.behavior`                          | HPA behavior (scaleUp/scaleDown policies and settings)              | `{}`                                         |
 | `nodeSelector`                                  | Node labels for pod assignment                                      | `{}`                                         |
 | `tolerations`                                   | Toleration labels for pod assignment                                | `[]`                                         |
-| `updateStrategy`                                | Configure deployment update strategy                                | `{}` (defaults to `RollingUpdate`)           |
+| `updateStrategy`                                | Configure deployment update strategy                                | `{type: RollingUpdate}`                      |
 | `affinity`                                      | Affinity settings for pod assignment                                | `{}`                                         |
 | `extraEnvs`                                     | Additional environment variables to set in the NetBox container     | `[]`                                         |
 | `extraVolumeMounts`                             | Additional volumes to mount in the NetBox container                 | `[]`                                         |
@@ -335,7 +335,7 @@ The following table lists the configurable parameters for this chart and their d
 | `command`                                       | NetBox container custom command/entrypoint                          | `[]`                                         |
 | `args`                                          | NetBox container custom args                                        | `[]`                                         |
 | `worker`                                        | Worker specific variables. Most global variables also apply here.   | *see `values.yaml`*                          |
-| `housekeeping.enabled`                          | Whether the [Housekeeping][housekeeping] `CronJob` should be active | `true`                                       |
+| `housekeeping.enabled`                          | Whether the [Housekeeping][housekeeping] `CronJob` should be active (only needed for NetBox versions before v4.6.0) | `false`                                      |
 | `housekeeping.concurrencyPolicy`                | ConcurrencyPolicy for the Housekeeping CronJob.                     | `Forbid`                                     |
 | `housekeeping.failedJobsHistoryLimit`           | Number of failed jobs to keep in history                            | `5`                                          |
 | `housekeeping.command`                          | The shell command to execute in the housekeeping job.               | `[/opt/netbox/venv/bin/python, /opt/netbox/netbox/manage.py, housekeeping]`|
@@ -447,8 +447,10 @@ Type: `kubernetes.io/basic-auth`
 
 | Key                  | Description                                                   | Required?                                                                                         |
 | -------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `ldap_bind_password` | Password for LDAP bind DN                                     | If `remoteAuth.enabled` is `true` and `remoteAuth.backend` is `netbox.authentication.LDAPBackend` |
+| `ldap_bind_password` | Password for LDAP bind DN                                     | If `remoteAuth.backends` contains `netbox.authentication.LDAPBackend`                              |
 | `secret_key`         | Django secret key used for sessions and password reset tokens | Yes                                                                                               |
+| `email_password`     | SMTP user password                                            | If `email.existingSecretName` is not set (the value may be left blank if not required)           |
+| `api_token_peppers`  | JSON object of API token peppers (see `apiTokenPeppers`)      | No                                                                                                |
 
 ### Email secret (`email.existingSecretName`)
 
